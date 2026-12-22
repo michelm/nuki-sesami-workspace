@@ -1,0 +1,11 @@
+# Sibling repositories managed independently via `just init` / `just pull-all`
+nuki-sesami/
+nuki-sesami-app/
+
+# Local logs, scratch files, and secrets
+*.log
+*.jks
+*.keystore
+signing.properties
+local.properties
+.DS_Store

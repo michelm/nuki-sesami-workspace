@@ -1,0 +1,49 @@
+{
+  "folders": [
+    {
+      "name": "workspace",
+      "path": "."
+    },
+    {
+      "name": "nuki-sesami (Python)",
+      "path": "nuki-sesami"
+    },
+    {
+      "name": "nuki-sesami-app (Android)",
+      "path": "nuki-sesami-app"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.gradle": true,
+      "**/.mypy_cache": true,
+      "**/.pytest_cache": true,
+      "**/.ruff_cache": true,
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "**/build": true,
+      "**/dist": true,
+      "**/.gradle": true,
+      "**/.venv": true
+    },
+    "editor.formatOnSave": false,
+    "markdown.preview.breaks": true,
+    "git.autofetch": "all",
+    "git.enableSmartCommit": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "python.analysis.typeCheckingMode": "basic"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "charliermarsh.ruff",
+      "ms-python.mypy-type-checker",
+      "bierner.markdown-mermaid",
+      "eamodio.gitlens",
+      "skellock.just",
+      "redhat.vscode-yaml",
+      "ms-azuretools.vscode-docker"
+    ]
+  }
+}
