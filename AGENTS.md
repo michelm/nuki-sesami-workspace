@@ -15,7 +15,7 @@ All development, test, and release workflows run across two host profiles:
   - For Android Compose GUI previews, run headless **Roborazzi** PNG snapshots (`just preview-android`) and inspect images in VS Code, or deploy directly to a connected **Android smartphone** via USB/Wireless ADB (`just deploy-device`).
 - **Workstation (`workstation` profile — Linux desktop, 16+ GiB RAM, KVM, GPU)**:
   - Full **Android Studio** for interactive Compose `@Preview` and Layout Inspector.
-  - KVM + GPU-accelerated **Gradle Managed Devices** (API 29 `minSdk` and API 34/35 `targetSdk`) for instrumented UI tests (`just test-android-gmd`), plus physical Android smartphone testing via ADB.
+  - KVM + GPU-accelerated **Gradle Managed Devices** (API 31 `minSdk` and API 34/35 `targetSdk`) for instrumented UI tests (`just test-android-gmd`), plus physical Android smartphone testing via ADB.
 
 ## 2. Standard Verification Gates
 

@@ -3,7 +3,7 @@
 Unified multi-repository development, testing, preview, and release workspace for the two coupled **Nuki Sesami** projects:
 
 - **[nuki-sesami](https://github.com/michelm/nuki-sesami)** — Python (`>= 3.11`) electric door controller, Bluetooth RFCOMM bridge, and optional `aiohttp` Web UI for Raspberry Pi.
-- **[nuki-sesami-app](https://github.com/michelm/nuki-sesami-app)** — Kotlin / Jetpack Compose Android client (`minSdk = 29`, `targetSdk = 34`, `compileSdk = 35`).
+- **[nuki-sesami-app](https://github.com/michelm/nuki-sesami-app)** — Kotlin / Jetpack Compose Android client (`minSdk = 31`, `targetSdk = 34`, `compileSdk = 35`).
 
 ## Purpose
 
@@ -24,7 +24,7 @@ For portable coding, code review, Python development, headless Android builds/te
 
 - Debian-based Linux (`x86_64`), **>= 6 GiB RAM**
 - **Antigravity CLI (`agy`)** and **VS Code** (code review, Git diffs, Markdown & PNG preview)
-- **OpenJDK 17**, **Android SDK `cmdline-tools`** (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`), and `adb` *(no Android Studio or local AVD emulator required)*
+- **OpenJDK 17 or 21**, **Android SDK `cmdline-tools`** (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`), and `adb` *(no Android Studio or local AVD emulator required)*
 - **Python toolchain**: `uv`, `hatch >= 1.17`, Python 3.11–3.13
 - **Container runtime**: Docker or Podman (rootless or rootful via `sudo`)
 - **Task runner**: `just` (and optionally `gh` CLI)
@@ -37,13 +37,13 @@ For full interactive Android UI development, Compose `@Preview`, Layout Inspecto
 - Debian-based Linux (`x86_64`), **>= 16 GiB RAM**, SSD, **KVM** virtualization support, and dedicated/accelerated GPU
 - Everything in the `laptop` profile, plus:
   - **Android Studio** (interactive Compose `@Preview`, Layout Inspector, Logcat, APK Analyzer)
-  - **Android Emulator + KVM system images** (API 29 `minSdk` and API 34 `targetSdk`) for Gradle Managed Devices (`just test-android-gmd`)
+  - **Android Emulator + KVM system images** (API 31 `minSdk` and API 34 `targetSdk`) for Gradle Managed Devices (`just test-android-gmd`)
   - Optional `scrcpy` for mirroring a connected Android smartphone
 - Gradle configured for throughput in `~/.gradle/gradle.properties` (`-Xmx4096m`, `org.gradle.parallel=true`, `org.gradle.caching=true`)
 
 ### 3. Android Smartphone *(Physical Test Target)*
 
-- Android **10** (API 29) or higher (**Android 12+** recommended to exercise runtime `BLUETOOTH_CONNECT` / `BLUETOOTH_SCAN` permissions)
+- Android **12** (API 31) or higher (runtime `BLUETOOTH_CONNECT` / `BLUETOOTH_SCAN` permissions)
 - **Developer Options** enabled with **USB debugging** or **Wireless debugging** (ADB)
 - Paired via Bluetooth with the target Raspberry Pi and/or connected to the local Wi-Fi network for MQTT testing
 
@@ -105,7 +105,7 @@ Run `just` from `~/dev/nuki` to list all tasks:
 | `just preview-android` | Regenerate headless Roborazzi PNG previews under `nuki-sesami-app/app/src/test/snapshots/images/` for inspection in VS Code |
 | `just deploy-device` | Build debug APK and install/launch on a connected Android smartphone via ADB |
 | `just test-device` | Run instrumented Compose UI tests on a connected Android smartphone via ADB |
-| `just test-android-gmd` | Run KVM/GPU Gradle Managed Device tests (API 29 & API 34 — workstation profile) |
+| `just test-android-gmd` | Run KVM/GPU Gradle Managed Device tests (API 31 & API 34 — workstation profile) |
 | `just test-integration` | Run end-to-end containerized Mosquitto + Web UI + Android Paho MQTTv5 integration tests |
 | `just test-deploy` | Install and verify the built `nuki-sesami` wheel inside Debian Bookworm and Trixie containers |
 

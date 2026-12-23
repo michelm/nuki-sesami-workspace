@@ -64,7 +64,7 @@ test-device:
 
 # Run Gradle Managed Device emulator tests (workstation with KVM + GPU)
 test-android-gmd:
-    cd nuki-sesami-app && ./gradlew pixel6Api29DebugAndroidTest pixel6Api34DebugAndroidTest
+    cd nuki-sesami-app && ./gradlew pixel6Api31DebugAndroidTest pixel6Api34DebugAndroidTest
 
 # Run live Mosquitto + mock-GPIO + Web UI + Android Paho MQTTv5 integration tests
 test-integration:

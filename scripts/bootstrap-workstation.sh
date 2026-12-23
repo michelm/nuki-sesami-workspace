@@ -59,23 +59,42 @@ CMDLINE_TOOLS_URL="https://dl.google.com/android/repository/commandlinetools-lin
 
 echo "==> Bootstrapping Nuki Sesami workspace toolchain (profile: $PROFILE)"
 
-# 1. System packages (OpenJDK 17, ADB, podman, mosquitto-clients, optional gh/scrcpy)
+pick_apt_pkg() {
+    local pkg candidate
+    for pkg in "$@"; do
+        candidate="$(LC_ALL=C apt-cache policy "$pkg" 2>/dev/null | awk '/Candidate:/ { print $2; exit }' || true)"
+        if [[ -n "$candidate" && "$candidate" != "(none)" ]]; then
+            echo "$pkg"
+            return 0
+        fi
+    done
+    return 1
+}
+
+# 1. System packages (OpenJDK 17/21, ADB, podman, mosquitto-clients, optional gh/scrcpy)
 if [[ "$SKIP_APT" -eq 0 ]]; then
     echo "==> Installing system packages via apt..."
+    sudo apt-get update
+
+    JDK_PKG="$(pick_apt_pkg openjdk-17-jdk-headless openjdk-21-jdk-headless default-jdk-headless)" || {
+        echo "Error: No supported OpenJDK headless package found in apt repositories." >&2
+        exit 1
+    }
+
     APT_PKGS=(
         curl
         unzip
         git
-        openjdk-17-jdk-headless
+        "$JDK_PKG"
         adb
         podman
         podman-compose
         mosquitto-clients
     )
     if [[ "$PROFILE" == "workstation" ]]; then
-        APT_PKGS+=(qemu-kvm libvirt-daemon-system bridge-utils cpu-checker)
+        KVM_PKG="$(pick_apt_pkg qemu-kvm qemu-system-x86 || echo qemu-kvm)"
+        APT_PKGS+=("$KVM_PKG" libvirt-daemon-system bridge-utils cpu-checker)
     fi
-    sudo apt-get update
     sudo apt-get install -y "${APT_PKGS[@]}"
 
     for opt_pkg in gh scrcpy; do
@@ -92,11 +111,11 @@ if [[ "$SKIP_APT" -eq 0 ]]; then
 fi
 
 # 2. uv + Hatch + managed Python 3.11 / 3.12 / 3.13
+export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv >/dev/null 2>&1; then
     echo "==> Installing uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
 fi
-export PATH="$HOME/.local/bin:$PATH"
 
 echo "==> Installing hatch>=1.17 via uv tool..."
 uv tool install --upgrade "hatch>=1.17"
@@ -137,8 +156,8 @@ if [[ "$SKIP_ANDROID_SDK" -eq 0 ]]; then
         SDK_PKGS+=(
             "emulator"
             "platforms;android-34"
-            "platforms;android-29"
-            "system-images;android-29;google_apis;x86_64"
+            "platforms;android-31"
+            "system-images;android-31;google_apis;x86_64"
             "system-images;android-34;google_apis;x86_64"
         )
     fi
