@@ -28,7 +28,7 @@ Always use the unified `justfile` targets before committing or opening a PR:
 
 ## 3. Protocol Synchronization Rule
 
-Any change to MQTT topics (`nuki/<DEVID>/*`, `sesami/<DEVID>/*`), enum integer values (`DoorState`, `DoorMode`, `DoorRequestState`, `NukiLockState`, `NukiDoorsensorState`, `NukiLockAction`, `NukiLockTrigger`), or Bluetooth JSON-RPC 2.0 payloads (`status`, `set`, `alive`) MUST:
+Any change to MQTT topics (`nuki/<DEVID>/*`, `sesami/<DEVID>/*`), enum integer values (`DoorState`, `DoorMode`, `DoorRequestState`, `NukiLockState`, `NukiDoorsensorState`, `NukiLockAction`, `NukiLockTrigger`), or Bluetooth JSON-RPC 2.0 payloads (`status`, `set`) MUST:
 
 1. Update the canonical contract fixture (`nuki-sesami/tests/contracts/protocol_contract.json`) and sync it to `nuki-sesami-app/app/src/test/resources/protocol_contract.json` (`just sync-contracts`).
 2. Pass contract tests in both `nuki-sesami` and `nuki-sesami-app`.
